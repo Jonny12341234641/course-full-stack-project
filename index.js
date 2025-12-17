@@ -93,6 +93,7 @@ import jwt from "jsonwebtoken"; // Standardized import name to lowercase
 import productRouter from "./routes/productRouter.js";
 import cors from "cors";
 import dotenv from "dotenv";
+import orderRouter from "./routes/orderRouter.js";
 
 dotenv.config();
 
@@ -146,6 +147,7 @@ mongoose.connect(connectionString).then(
 // After: "/api/users"
 app.use("/api/users", userRouter); 
 app.use("/api/products", productRouter);
+app.use("/api/orders", orderRouter);
 
 app.get("/", (req, res)=>{
     console.log("Get Request received");

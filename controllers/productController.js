@@ -134,6 +134,12 @@
 import Product from "../models/product.js";
 import { isAdmin } from "./userController.js";
 
+/**
+ * Creates a new product in the database
+ * @param {Object} req.body - The product data to be saved
+ * @returns {Promise<void>} Resolves with a JSON object containing the created product
+ * @throws {Error} If there is an error while creating the product
+ */
 export async function createProduct(req, res){
 
     if(!isAdmin(req)){
@@ -161,6 +167,11 @@ export async function createProduct(req, res){
     }
 }
 
+/**
+ * Gets all products from the database
+ * @return {Promise<void>} Resolves with a JSON object containing all products
+ * @throws {Error} If there is an error while retrieving products from the database
+ */
 export async function getProduct(req, res){
     try{
         const products = await Product.find()
@@ -174,6 +185,15 @@ export async function getProduct(req, res){
     }
 }
 
+/**
+ * Deletes a product from the database
+ * @param {Request} req - The request object
+ * @param {Response} res - The response object
+ * @return {Promise<void>} Resolves with a JSON object containing a success message
+ * @throws {Error} If there is an error while deleting the product from the database
+ * @requires The request object to contain a productID in the params
+ * @requires The user to be an admin
+ */
 export async function deleteProduct(req, res){
 
     if(!isAdmin(req)){
@@ -209,6 +229,15 @@ export async function deleteProduct(req, res){
     }
 }
 
+/**
+ * Updates a product in the database
+ * @param {Request} req - The request object
+ * @param {Response} res - The response object
+ * @return {Promise<void>} Resolves with a JSON object containing a success message
+ * @throws {Error} If there is an error while updating the product in the database
+ * @requires The request object to contain a productID in the params and the updated data in the body
+ * @requires The user to be an admin
+ */
 export async function updateProduct(req, res){
     if(!isAdmin(req)){
         res.status(403).json({
@@ -237,6 +266,14 @@ export async function updateProduct(req, res){
     }
 }
 
+/**
+ * Gets a product from the database
+ * @param {Request} req - The request object
+ * @param {Response} res - The response object
+ * @return {Promise<void>} Resolves with a JSON object containing the product data
+ * @throws {Error} If there is an error while retrieving the product from the database
+ * @requires The request object to contain a productID in the params
+ */
 export async function getProductId(req, res){
     try{
         const productID = req.params.productID;
@@ -246,6 +283,7 @@ export async function getProductId(req, res){
 
         if(product == null){
             res.status(404).json({
+            
                 message : "Product not found"
             })
             return;
