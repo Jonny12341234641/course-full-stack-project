@@ -1,3 +1,6 @@
+// 
+
+
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
@@ -32,13 +35,13 @@ const userSchema = new mongoose.Schema(
             type : Boolean,
             default : false
         },
-        Image : {
+        image : { // Changed to lowercase 'i' for consistency
             type : String,
-            default : "Url"
+            default : "https://placehold.co/400" // Use a real placeholder URL
         },
-    }
+    },
+    { timestamps: true } // <--- Added this
 )
 
 const User = mongoose.model("User", userSchema)
 export default User
-
